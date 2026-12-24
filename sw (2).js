@@ -1,5 +1,5 @@
 /* Offline shell for the price & progress app. Bump CACHE when the app changes. */
-const CACHE = 'pm-app-v3';
+const CACHE = 'pm-app-v6';
 const ASSETS = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
