@@ -1,9 +1,16 @@
 /* Offline shell for the price & progress app. Bump CACHE when the app changes. */
-const CACHE = 'pm-app-v17';
+const CACHE = 'pm-app-v18';
 const ASSETS = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
+/* a new build installs and then WAITS, so the page can tell him a new version is
+   ready and apply it on one tap (the page posts SKIP_WAITING). Closing the app
+   fully still updates it the old way. */
 self.addEventListener('install', (event) => {
-    event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+    event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
