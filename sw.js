@@ -1,5 +1,5 @@
 /* Offline shell for the price & progress app. Bump CACHE when the app changes. */
-const CACHE = 'pm-app-v25';
+const CACHE = 'pm-app-v27';
 const ASSETS = ['./', './index.html', './app.js', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 /* a new build installs and then WAITS, so the page can tell him a new version is
